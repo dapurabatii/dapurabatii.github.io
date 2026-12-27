@@ -12,6 +12,12 @@
 <meta name="robots" content="index, follow" />
 <meta name="google-site-verification" content="YuiZKrh3OZGZ65uxLPZlbgvw6T3UTY3MtFiPIWl3cdA" />
 <link rel="canonical" href="https://dapurabatii.github.io/" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#0f3d2e" />
+<link rel="apple-touch-icon" href="/icon.svg" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Dapur Abatii" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Dapur Abatii" />
 <meta property="og:title" content="Dapur Abatii — Halalan Thayyiban | Kuliner Rumahan Probolinggo" />
@@ -270,6 +276,17 @@
   .orderbar .btn{min-height:52px; padding:12px 22px}
   @media (max-width:420px){ .orderbar .btn{padding:12px 16px; font-size:.95rem} }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+
+  .installbar{margin:18px auto 4px; max-width:640px; background:#0f3d2e; color:#f7f3e8; border-radius:16px; padding:14px 16px; display:flex; align-items:center; gap:12px; text-align:left; box-shadow:0 8px 24px rgba(15,61,46,.25)}
+  .installbar[hidden]{display:none}
+  .installbar .txt{flex:1; min-width:0}
+  .installbar .t{font-weight:800; font-size:1rem; line-height:1.3}
+  .installbar .s{font-size:.85rem; opacity:.85; margin-top:2px; line-height:1.4}
+  .installbar .go{background:#f7f3e8; color:#0f3d2e; border:0; border-radius:999px; padding:10px 18px; font-weight:800; font-size:.95rem; cursor:pointer; white-space:nowrap; min-height:44px}
+  .installbar .x{background:transparent; border:0; color:#f7f3e8; opacity:.7; font-size:1.25rem; line-height:1; cursor:pointer; padding:8px; min-width:40px; min-height:44px}
+  .installbar .how{flex-basis:100%; font-size:.88rem; line-height:1.55; background:rgba(247,243,232,.12); border-radius:12px; padding:10px 12px}
+  .installbar .how[hidden]{display:none}
+  @media (max-width:480px){ .installbar{flex-wrap:wrap} .installbar .go{flex:1} }
 </style>
 </head>
 <body>
@@ -284,6 +301,16 @@
       Pesan via WhatsApp
     </a>
     <a class="btn btn-ghost" href="#menu">Lihat Menu</a>
+  </div>
+
+  <div class="installbar" id="installBar" hidden>
+    <div class="txt">
+      <div class="t">📲 Install Aplikasi Dapur Abatii</div>
+      <div class="s">Pasang di layar utama, pesan lebih cepat tanpa buka browser.</div>
+    </div>
+    <button type="button" class="go" id="installBtn">Install</button>
+    <button type="button" class="x" id="installClose" aria-label="Tutup tawaran install aplikasi">×</button>
+    <div class="how" id="installHow" hidden></div>
   </div>
   <ul class="badges">
     <li>Pre-order H-1, maks. pukul 06.00 pagi</li>
@@ -611,6 +638,63 @@ grid.addEventListener("click", function(e){
 });
 
 refresh();
+</script>
+
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("/sw.js").catch(function(){});
+    });
+  }
+  var bar = document.getElementById("installBar");
+  var btn = document.getElementById("installBtn");
+  var closeBtn = document.getElementById("installClose");
+  var how = document.getElementById("installHow");
+  if (!bar || !btn) return;
+  var KEY = "da-install-dismissed";
+  function standalone(){
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+  function dismissed(){
+    try {
+      var t = parseInt(localStorage.getItem(KEY) || "0", 10);
+      return t > 0 && (Date.now() - t) < 30 * 24 * 60 * 60 * 1000;
+    } catch(e){ return false; }
+  }
+  if (standalone() || dismissed()) return;
+  bar.hidden = false;
+  var deferred = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferred = e;
+    bar.hidden = false;
+  });
+  window.addEventListener("appinstalled", function(){
+    deferred = null;
+    bar.hidden = true;
+  });
+  btn.addEventListener("click", function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(choice){
+        if (choice && choice.outcome === "accepted") bar.hidden = true;
+        deferred = null;
+      }).catch(function(){ deferred = null; });
+      return;
+    }
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    how.textContent = ios
+      ? "Di iPhone/iPad: ketuk tombol Bagikan (ikon kotak dengan panah ke atas) di Safari, lalu pilih \u201cTambahkan ke Layar Utama\u201d, kemudian ketuk Tambah."
+      : "Di Android: ketuk menu titik tiga di kanan atas Chrome, lalu pilih \u201cInstall app\u201d atau \u201cTambahkan ke layar utama\u201d, kemudian ketuk Install.";
+    how.hidden = !how.hidden;
+  });
+  closeBtn.addEventListener("click", function(){
+    bar.hidden = true;
+    try { localStorage.setItem(KEY, String(Date.now())); } catch(e){}
+  });
+})();
 </script>
 </body>
 </html>
