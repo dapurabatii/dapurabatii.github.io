@@ -376,6 +376,77 @@
     border:1.5px solid var(--line); background:var(--bg); color:var(--muted);
     font-size:1.15rem; line-height:1; cursor:pointer; display:grid; place-items:center;
   }
+
+  /* ---------- penataan HP padat (mengikuti sampel) ---------- */
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .topbar{padding:14px 0 2px}
+    .topbar .logo{width:168px}
+    .hero{
+      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+      gap:10px; align-items:stretch; padding:14px 0 0;
+    }
+    .hero-text{display:flex; flex-direction:column; align-items:flex-start}
+    .hero .kicker{font-size:1.22rem; gap:8px; margin-bottom:2px; white-space:nowrap}
+    .hero .kicker::after{width:26px}
+    .hero h1{font-size:1.68rem; line-height:1.14; margin-bottom:10px}
+    .hero p.lead{font-size:.8rem; line-height:1.5; margin-bottom:14px}
+    .hero .cta-row{margin-top:auto}
+    .hero .cta-row .btn-wa{display:none}
+    .hero .cta-row .btn{min-height:42px; padding:9px 18px; font-size:.92rem}
+    .circles{aspect-ratio:auto; height:100%; min-height:230px; max-width:none; margin:0}
+    .circles::before{top:-8px; width:72px; height:40px; background-size:12px 12px}
+    .circ{padding:4px; border-width:1.5px}
+    .circ-main{width:97%; top:0; right:0}
+    .circ-2{width:76%; left:-7%; bottom:5%}
+    .circ-3{width:65%; right:0; bottom:0}
+    .bigbadges{gap:10px; margin-top:16px}
+    .bb{gap:9px; padding:12px; border-radius:18px}
+    .bb svg{width:29px; height:29px}
+    .bb strong{font-size:.98rem}
+    .bb small{font-size:.68rem; line-height:1.35}
+    .dotrow{gap:6px; padding:14px 0 0}
+    .dotrow li{gap:7px}
+    .dotrow .dot{width:11px; height:11px; box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--gold)}
+    .dotrow strong{font-size:.76rem}
+    .dotrow small{font-size:.65rem}
+    section{padding-top:32px}
+    .sec-head{margin-bottom:18px}
+    .sec-head.left .kicker{font-size:1.45rem}
+    .andalan{grid-template-columns:1fr 1fr; gap:12px}
+    .andalan .card{border-radius:16px}
+    .andalan .card .body{padding:10px 12px 12px; gap:4px}
+    .andalan .card h3{font-size:1.02rem}
+    .andalan .card .desc{
+      font-size:.78rem; line-height:1.45;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+    }
+    .andalan .card.wide .ph{width:42%}
+    .andalan .card.wide .desc{-webkit-line-clamp:2}
+    .andalan .tag{top:8px; left:8px; font-size:.65rem; padding:4px 8px}
+    .andalan .minbadge{bottom:8px; left:8px; font-size:.62rem; padding:3px 8px}
+    .andalan .price-row{flex-wrap:wrap; margin-top:6px}
+    .andalan .price{font-size:.98rem}
+    .andalan .qty{margin-left:auto}
+    .andalan .qty button{width:32px; height:32px}
+    .andalan .qty .n{min-width:20px}
+    .orderbar{padding-top:10px}
+    .orderbar .inner{gap:12px}
+    .orderbar .sum{flex:.72}
+    .orderbar .sum .lbl{font-size:.72rem; line-height:1.35}
+    .orderbar .sum .tot{font-size:1.05rem}
+    .orderbar .btn{
+      flex:1.45; justify-content:center; min-height:56px; white-space:nowrap;
+      padding:12px 10px; font-size:.98rem;
+    }
+  }
+  @media (max-width:380px){
+    .topbar .logo{width:150px}
+    .hero h1{font-size:1.5rem}
+    .hero p.lead{font-size:.76rem}
+    .bb strong{font-size:.9rem}
+    .dotrow strong{font-size:.7rem}
+  }
 </style>
 </head>
 <body>
