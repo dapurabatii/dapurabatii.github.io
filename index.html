@@ -559,7 +559,7 @@
     <div class="hero-text">
       <p class="kicker">Masakan Rumahan</p>
       <h1>Hangat, Lezat,<br><span class="u">Selalu Fresh!</span></h1>
-      <p class="lead">Cwimie &amp; wonton homemade dari dapur kami, dibuat dengan bahan pilihan setiap hari. Pesan paling lambat pukul 06.00 pagi sehari sebelum pengantaran, kami siapkan segar untuk Anda.</p>
+      <p class="lead">Cwimie &amp; wonton homemade dari dapur kami, dibuat dengan bahan pilihan setiap hari. Pesan paling lambat pukul 06.00 pagi sehari sebelum pengantaran, kami siapkan segar untuk Anda. Minimal pemesanan <strong>20 per menu</strong>, tidak bisa dicampur antarmenu.</p>
       <div class="cta-row">
         <a class="btn btn-green" href="#menu">Lihat Menu &#8594;</a>
         <a class="btn btn-wa" href="https://wa.me/62818830066?text=Assalamu%27alaikum%2C%20Dapur%20Abatii.%20Saya%20mau%20pesan." target="_blank" rel="noopener">
@@ -621,18 +621,18 @@
   <section id="menu">
     <div class="sec-head">
       <h2>Semua Menu</h2>
-      <p>Pilih menu dan jumlahnya, lalu kirim pesanan langsung ke WhatsApp kami. Semua dibuat segar sesuai pesanan, dengan minimal pemesanan sebagai berikut:</p>
+      <p>Pilih menu dan jumlahnya, lalu kirim pesanan langsung ke WhatsApp kami. Semua dibuat segar sesuai pesanan. Minimal pemesanan 20 per menu dan tidak bisa dicampur antarmenu, dengan ketentuan sebagai berikut:</p>
     </div>
     <div class="minbar" aria-label="Ketentuan minimal pemesanan">
       <div class="min">
         <div class="n">20</div>
-        <div class="t">Minimal Menu Minuman</div>
-        <div class="s">per pemesanan, kecuali susu kedelai 1 liter min. 2 liter</div>
+        <div class="t">Minimal per Menu Minuman</div>
+        <div class="s">tidak bisa dicampur antarmenu, kecuali susu kedelai 1 liter min. 2 liter</div>
       </div>
       <div class="min">
         <div class="n">20</div>
-        <div class="t">Minimal Kue / Makanan</div>
-        <div class="s">per pemesanan</div>
+        <div class="t">Minimal per Menu Kue / Makanan</div>
+        <div class="s">tidak bisa dicampur antarmenu</div>
       </div>
       <div class="min">
         <div class="n">1 kg / ½ kg</div>
@@ -674,7 +674,7 @@
       <div class="step">
         <div class="num">1</div>
         <h3>Pilih menu</h3>
-        <p>Tentukan menu dan jumlahnya di halaman ini, atau langsung chat kami. Minimal pemesanan 20 untuk minuman dan 20 untuk kue/makanan, kecuali susu kedelai kemasan 1 liter yang boleh dipesan mulai 2 liter, mie basah telur dan nugget ayam homemade yang boleh dipesan mulai 1 kg, serta kulit pangsit yang boleh dipesan mulai ½ kg.</p>
+        <p>Tentukan menu dan jumlahnya di halaman ini, atau langsung chat kami. Minimal pemesanan 20 per menu untuk minuman dan kue/makanan, tidak bisa dicampur antarmenu — jadi setiap menu yang dipilih harus mencapai 20 sendiri-sendiri. Pengecualiannya: susu kedelai kemasan 1 liter boleh dipesan mulai 2 liter, mie basah telur dan nugget ayam homemade mulai 1 kg, serta kulit pangsit mulai ½ kg.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
@@ -697,7 +697,11 @@
     <div class="faq">
       <details>
         <summary>Berapa minimal pemesanannya?</summary>
-        <p>Minimal pemesanan 20 untuk minuman dan 20 untuk kue/makanan. Pengecualiannya: susu kedelai kemasan 1 liter boleh dipesan mulai 2 liter, mie basah telur dan nugget ayam homemade mulai 1 kg, serta kulit pangsit mulai ½ kg.</p>
+        <p>Minimal pemesanan 20 per menu untuk minuman dan kue/makanan, tidak bisa dicampur antarmenu. Pengecualiannya: susu kedelai kemasan 1 liter boleh dipesan mulai 2 liter, mie basah telur dan nugget ayam homemade mulai 1 kg, serta kulit pangsit mulai ½ kg.</p>
+      </details>
+      <details>
+        <summary>Bisakah minimal 20 dicampur dari beberapa menu?</summary>
+        <p>Tidak bisa. Setiap menu yang dipilih harus dipesan minimal 20 sendiri-sendiri. Contohnya, 10 Cwimie Kemasan Ekonomis ditambah 10 Tahu Bakso Isi 2 belum memenuhi minimal — masing-masing menu tetap harus mencapai 20. Pengecualian hanya untuk susu kedelai kemasan 1 liter (min. 2 liter), mie basah telur dan nugget ayam homemade (min. 1 kg), serta kulit pangsit (min. ½ kg).</p>
       </details>
       <details>
         <summary>Sampai jam berapa saya bisa memesan?</summary>
@@ -887,7 +891,7 @@ function cardHTML(m){
   return (
     '<div class="ph"><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy">' +
     (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') +
-    '<span class="minbadge">' + (m.liter ? "Min. pesan 2 liter" : m.halfkg ? "Min. pesan ½ kg" : m.kg ? "Min. pesan 1 kg" : "Min. pesan " + MIN_ORDER) + '</span></div>' +
+    '<span class="minbadge">' + (m.liter ? "Min. pesan 2 liter" : m.halfkg ? "Min. pesan ½ kg" : m.kg ? "Min. pesan 1 kg" : "Min. " + MIN_ORDER + " per menu") + '</span></div>' +
     '<div class="body">' +
       '<h3>' + m.name + '</h3>' +
       '<p class="desc">' + m.desc + '</p>' +
@@ -942,12 +946,16 @@ function refresh(){
   document.getElementById("dpNow").textContent = rupiah(dp);
   document.getElementById("dpRest").textContent = rupiah(sisa);
   var kurang = [];
-  if (qty.susu > 0 && qty.susu < 2)
-    kurang.push("susu kedelai 1 liter kurang " + (2 - qty.susu) + " liter lagi (min. 2 liter)");
-  if (catCount.minuman > 0 && catCount.minuman < MIN_ORDER)
-    kurang.push("minuman kurang " + (MIN_ORDER - catCount.minuman) + " lagi (min. " + MIN_ORDER + ")");
-  if (catCount.makanan > 0 && catCount.makanan < MIN_ORDER)
-    kurang.push("kue/makanan kurang " + (MIN_ORDER - catCount.makanan) + " lagi (min. " + MIN_ORDER + ")");
+  MENU.forEach(function(m){
+    var n = qty[m.id];
+    if (n === 0) return;
+    if (m.liter){
+      if (n < 2)
+        kurang.push(m.name + " kemasan 1 liter kurang " + (2 - n) + " liter lagi (min. 2 liter)");
+    } else if (!m.kg && !m.halfkg && n < MIN_ORDER){
+      kurang.push(m.name + " kurang " + (MIN_ORDER - n) + " lagi (min. " + MIN_ORDER + " per menu)");
+    }
+  });
   var lbl = document.getElementById("sumLabel");
   if (count === 0){
     lbl.textContent = "Belum ada pesanan dipilih";
@@ -959,7 +967,7 @@ function refresh(){
     lbl.textContent = kgItems.concat(literItems).join(", ") + " — boleh dipesan, minimal terpenuhi";
     lbl.className = "lbl";
   } else {
-    lbl.textContent = count + " item dipilih — minimal pemesanan terpenuhi";
+    lbl.textContent = count + " item dipilih — minimal per menu terpenuhi";
     lbl.className = "lbl";
   }
   document.getElementById("orderBtnText").textContent =
