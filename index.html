@@ -269,9 +269,16 @@
   .card .ph{position:relative; overflow:hidden}
   .card .ph img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .35s ease}
   .minbadge{
-    position:absolute; bottom:12px; left:12px; background:rgba(15,61,46,.88); color:#f7efda;
+    position:absolute; bottom:27px; left:12px; background:rgba(15,61,46,.88); color:#f7efda;
     font-size:.72rem; font-weight:700; letter-spacing:.02em;
     padding:4px 10px; border-radius:999px; backdrop-filter:blur(4px);
+  }
+  .ph-note{
+    position:absolute; left:8px; bottom:5px; z-index:2; pointer-events:none;
+    color:#000; font-size:9.5px; font-style:italic; font-weight:500; line-height:1.35;
+    letter-spacing:.01em; white-space:nowrap;
+    background:rgba(255,255,255,.72); padding:1px 6px; border-radius:999px;
+    backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px);
   }
   .card.hide{display:none}
 
@@ -661,7 +668,8 @@
     .andalan .card.wide .ph{width:42%}
     .andalan .card.wide .desc{-webkit-line-clamp:2}
     .andalan .tag{top:8px; left:8px; font-size:.65rem; padding:4px 8px}
-    .andalan .minbadge{bottom:8px; left:8px; font-size:.62rem; padding:3px 8px}
+    .andalan .minbadge{bottom:24px; left:8px; font-size:.62rem; padding:3px 8px}
+    .ph-note{left:6px; bottom:4px; font-size:8.5px; padding:1px 5px}
     .andalan .price-row{flex-wrap:wrap; margin-top:6px}
     .andalan .price{font-size:.98rem}
     .andalan .qty{margin-left:auto}
@@ -1105,7 +1113,8 @@ function cardHTML(m){
   return (
     '<div class="ph"><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy">' +
     (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') +
-    '<span class="minbadge">' + (m.liter ? "Min. pesan 2 liter" : m.halfkg ? "Min. pesan ½ kg" : m.kg ? "Min. pesan 1 kg" : "Min. " + MIN_ORDER + " per menu") + '</span></div>' +
+    '<span class="minbadge">' + (m.liter ? "Min. pesan 2 liter" : m.halfkg ? "Min. pesan ½ kg" : m.kg ? "Min. pesan 1 kg" : "Min. " + MIN_ORDER + " per menu") + '</span>' +
+    '<span class="ph-note">[gambar melalui proses perbaikan]</span></div>' +
     '<div class="body">' +
       '<h3>' + m.name + '</h3>' +
       '<p class="desc">' + m.desc + '</p>' +
